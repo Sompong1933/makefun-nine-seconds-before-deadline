@@ -20,10 +20,12 @@ const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 const POST_PATH = join(BOT_DIR, 'POST.json');
+// Pasted X links often carry tracking params (?s=, ?a=, ...) — accept an
+// optional trailing query string or fragment; the address itself is unchanged.
 const URL_RE =
-  /^https:\/\/(www\.|mobile\.)?(x\.com|twitter\.com)\/[^/]+\/status\/\d+$/;
+  /^https:\/\/(www\.|mobile\.)?(x\.com|twitter\.com)\/[^/]+\/status\/\d+([?#].*)?$/;
 const URL_RE_WEB =
-  /^https:\/\/(www\.|mobile\.)?(x\.com|twitter\.com)\/i\/web\/status\/\d+$/;
+  /^https:\/\/(www\.|mobile\.)?(x\.com|twitter\.com)\/i\/web\/status\/\d+([?#].*)?$/;
 
 let post: unknown;
 try {
